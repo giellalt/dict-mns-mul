@@ -1,0 +1,49 @@
+<!-- Dictionary root -->
+<!ELEMENT r (e+)>
+<!ATTLIST r
+    xsi:noNamespaceSchemaLocation CDATA #REQUIRED
+    xml:lang CDATA #REQUIRED
+    xmlns:xsi CDATA #REQUIRED
+    xmlns:xs CDATA #REQUIRED
+    xmlns:hfp CDATA #REQUIRED
+    xmlns:fn CDATA #REQUIRED
+>
+
+<!-- Dictionary entry -->
+<!ELEMENT e (lg, mg)>
+
+<!-- Lemma group -->
+<!ELEMENT lg (l, stg)>
+
+<!-- Lemma -->
+<!ELEMENT l (#PCDATA)>
+<!ATTLIST l
+    pos CDATA #REQUIRED
+>
+
+<!-- Stem group -->
+<!ELEMENT stg (st)>
+
+<!-- Stem -->
+<!ELEMENT st (#PCDATA)>
+<!ATTLIST st
+    Contlex CDATA #REQUIRED
+>
+
+<!-- Meaning group -->
+<!ELEMENT mg (defNative, tg+)>
+
+<!-- Def Native -->
+<!ELEMENT defNative EMPTY>
+
+<!-- Translation group -->
+<!ELEMENT tg (t+)>
+<!ATTLIST tg
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Translation -->
+<!ELEMENT t (#PCDATA)>
+<!ATTLIST t
+    pos CDATA #REQUIRED
+>
